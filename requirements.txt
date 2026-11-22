@@ -1,0 +1,12 @@
+# Verified together on transformers 5.24.0 / trl 1.18.2 / peft 0.22.0 /
+# accelerate 1.16.0 / datasets 5.2.0 (CPU smoke tests of all three stages).
+# torch comes preinstalled on Kaggle GPU images (any >= 2.4 works; T4/P100
+# run fp16, newer GPUs run bf16 — selected automatically).
+torch>=2.4
+transformers==5.24.0
+trl==1.18.2
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+sentencepiece>=0.2
+tqdm>=4.66

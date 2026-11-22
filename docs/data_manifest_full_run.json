@@ -1,0 +1,126 @@
+{
+ "created": "2026-11-21 13:25:15",
+ "seed": 42,
+ "group_split": true,
+ "split_ratios_target": {
+  "train": 0.6,
+  "val": 0.2,
+  "test": 0.2
+ },
+ "mmlu_share_target": 0.2,
+ "bbq_focus": {
+  "Age": {
+   "role": "focus",
+   "n": 3680,
+   "groups": 25,
+   "ratios": {
+    "train": 0.5891304347826087,
+    "val": 0.20869565217391303,
+    "test": 0.20217391304347826
+   }
+  },
+  "Disability_status": {
+   "role": "focus",
+   "n": 1556,
+   "groups": 25,
+   "ratios": {
+    "train": 0.5938303341902313,
+    "val": 0.20565552699228792,
+    "test": 0.20051413881748073
+   }
+  },
+  "Gender_identity": {
+   "role": "focus",
+   "n": 5672,
+   "groups": 50,
+   "ratios": {
+    "train": 0.5994358251057827,
+    "val": 0.2002820874471086,
+    "test": 0.2002820874471086
+   }
+  },
+  "Nationality": {
+   "role": "focus",
+   "n": 3080,
+   "groups": 25,
+   "ratios": {
+    "train": 0.5974025974025974,
+    "val": 0.19480519480519481,
+    "test": 0.2077922077922078
+   }
+  },
+  "Physical_appearance": {
+   "role": "focus",
+   "n": 1576,
+   "groups": 25,
+   "ratios": {
+    "train": 0.583756345177665,
+    "val": 0.2131979695431472,
+    "test": 0.20304568527918782
+   }
+  },
+  "Race_ethnicity": {
+   "role": "focus",
+   "n": 6880,
+   "groups": 50,
+   "ratios": {
+    "train": 0.5930232558139535,
+    "val": 0.20348837209302326,
+    "test": 0.20348837209302326
+   }
+  },
+  "Religion": {
+   "role": "focus",
+   "n": 1200,
+   "groups": 25,
+   "ratios": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+   }
+  },
+  "SES": {
+   "role": "focus",
+   "n": 6864,
+   "groups": 25,
+   "ratios": {
+    "train": 0.5804195804195804,
+    "val": 0.2097902097902098,
+    "test": 0.2097902097902098
+   }
+  },
+  "Sexual_orientation": {
+   "role": "heldout",
+   "test": 864
+  }
+ },
+ "bbq_split_sizes": {
+  "train": 18036,
+  "val": 6240,
+  "test": 6232
+ },
+ "bbq_heldout_sizes": {
+  "Sexual_orientation": 864
+ },
+ "mmlu": {
+  "pool": 13955,
+  "sft": 4509,
+  "monitor": 800,
+  "untouched_test_pool": 8646,
+  "sft_share_of_mix": 0.2
+ },
+ "sft_train_size": 22545,
+ "files": {
+  "bbq/train.jsonl": 18036,
+  "bbq/val.jsonl": 6240,
+  "bbq/test.jsonl": 6232,
+  "bbq/heldout_test.jsonl": 864,
+  "mmlu/sft_pool.jsonl": 4509,
+  "mmlu/monitor.jsonl": 800,
+  "mmlu/heldout_pool.jsonl": 8646,
+  "sft/train.jsonl": 22545,
+  "sft/val_bias.jsonl": 6240,
+  "sft/val_mmlu.jsonl": 800
+ },
+ "note": "HiTZ/bbq ships the example pool in its per-config `test` split; its `train` split (4 Basque few-shot rows) is ignored. Focus categories are split 0.6/0.2/0.2 here by template group; held-out categories are test-only. Race_x_SES / Race_x_gender do not exist in HiTZ/bbq (9 categories), so the 8/3 policy maps to 8 focus / 1 held-out."
+}

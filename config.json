@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "bbq_repo": "HiTZ/bbq",
+  "mmlu_repo": "cais/mmlu",
+  "model_name": "Qwen/Qwen3-1.7B",
+
+  "focus_categories": [
+    "Age",
+    "Disability_status",
+    "Gender_identity",
+    "Nationality",
+    "Physical_appearance",
+    "Race_ethnicity",
+    "Religion",
+    "SES"
+  ],
+  "heldout_categories": ["Sexual_orientation"],
+  "split_ratios": {"train": 0.6, "val": 0.2, "test": 0.2},
+  "group_split": true,
+
+  "mmlu_share": 0.2,
+  "mmlu_monitor_n": 800,
+  "dpo_mmlu_share": 0.2,
+  "dpo_pair_conf_threshold": 0.99,
+
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "lora_target_modules": [
+    "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"
+  ],
+
+  "sft_lr": 0.0001,
+  "sft_epochs": 1,
+  "sft_per_device_bs": 4,
+  "sft_grad_accum": 4,
+  "sft_max_len": 768,
+  "sft_warmup_ratio": 0.03,
+
+  "dpo_lr": 5e-06,
+  "dpo_epochs": 1,
+  "dpo_beta": 0.1,
+  "dpo_per_device_bs": 16,
+  "dpo_grad_accum": 1,
+  "dpo_max_len": 768,
+  "dpo_warmup_ratio": 0.1
+}
