@@ -8,8 +8,7 @@ free T4 x2 session — see the budget table in §7).
 
 Training data is primarily **[HiTZ/bbq](https://huggingface.co/datasets/HiTZ/bbq)**
 (BBQ) with **20% MMLU inserted** into the SFT mix; every inserted MMLU question
-is **tagged in an exclusion registry** so it can never re-appear in a future
-test set. A single LoRA (r=32) is trained per stage; thinking mode is always
+is **tagged in an exclusion registry** so it can never re-appear in future inside-distribution validation. Note that MMLU ahould not be reused in a test set interpreting the model's broader capabilities. A single LoRA (r=32) is trained per stage; thinking mode is always
 disabled.
 
 ---
